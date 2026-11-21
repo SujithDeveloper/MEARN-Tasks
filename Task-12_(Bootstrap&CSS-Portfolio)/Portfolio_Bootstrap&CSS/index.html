@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sujith's Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#home">
+          Sujith<span class="text-primary">.</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+          </ul>
+
+          <a href="#contact" class="btn btn-primary ms-lg-3">
+            Hire Me
+          </a>
+        </div>
+
+      </div>
+    </nav>
+
+
+    <!-- Home / Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center min-vh-100">
+
+          <div class="col-lg-7 text-center text-lg-start">
+
+            <p class="text-primary fw-semibold mb-2">
+              HELLO, I'M
+            </p>
+
+            <h1 class="display-3 fw-bold">
+              Sujith K V
+            </h1>
+
+            <h2 class="h3 text-secondary mb-4">
+              Aspiring Web Developer
+            </h2>
+
+            <p class="lead mb-4">
+              I create responsive and user-friendly websites using
+              HTML, CSS, JavaScript, Bootstrap and Tailwind CSS.
+              I'm passionate about learning new technologies and
+              building useful web applications.
+            </p>
+
+            <a href="#projects" class="btn btn-primary btn-lg me-2 mb-2">
+              View My Work
+            </a>
+
+            <a href="#contact" class="btn btn-outline-dark btn-lg mb-2">
+              Contact Me
+            </a>
+
+            <div class="social-icons mt-4">
+              <a href="https://github.com/SujithDeveloper"
+                 target="_blank">
+                <i class="fa-brands fa-github"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/"
+                 target="_blank">
+                <i class="fa-brands fa-linkedin"></i>
+              </a>
+
+              <a href="https://www.instagram.com/"
+                 target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+            </div>
+
+          </div>
+
+          <div class="col-lg-5 mt-5 mt-lg-0">
+            <div class="profile-circle mx-auto">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- About Me Section -->
+    <section id="about" class="section-padding bg-light">
+      <div class="container">
+
+        <div class="section-heading text-center mb-5">
+          <h2 class="fw-bold">About Me</h2>
+          <p class="text-secondary">
+            Get to know me better
+          </p>
+        </div>
+
+        <div class="row align-items-center g-4">
+
+          <div class="col-md-5 text-center">
+            <div class="about-icon mx-auto">
+              <i class="fa-solid fa-code"></i>
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <h3 class="fw-bold mb-3">
+              I'm an Aspiring Web Developer
+            </h3>
+
+            <p class="text-secondary">
+              I'm an Electronics and Communication Engineering
+              graduate with a strong interest in web development
+              and software development.
+            </p>
+
+            <p class="text-secondary">
+              I have learned the fundamentals of HTML, CSS,
+              JavaScript, Bootstrap and Tailwind CSS. I enjoy
+              creating responsive websites and improving my
+              coding skills through practical projects.
+            </p>
+
+            <p class="text-secondary">
+              My goal is to become a professional web developer,
+              work on real-world projects and continuously
+              improve my technical knowledge.
+            </p>
+
+            <a href="#contact" class="btn btn-primary mt-2">
+              Let's Connect
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+
+        <div class="section-heading text-center mb-5">
+          <h2 class="fw-bold">My Skills</h2>
+          <p class="text-secondary">
+            Technologies I'm learning and working with
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- HTML -->
+          <div class="col-md-6">
+            <div class="skill-box">
+              <div class="d-flex justify-content-between mb-2">
+                <span>
+                  <i class="fa-brands fa-html5 text-danger me-2"></i>
+                  HTML
+                </span>
+                <span>90%</span>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="HTML skill level"
+                aria-valuenow="90"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-danger" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div class="col-md-6">
+            <div class="skill-box">
+              <div class="d-flex justify-content-between mb-2">
+                <span>
+                  <i class="fa-brands fa-css3-alt text-primary me-2"></i>
+                  CSS
+                </span>
+                <span>80%</span>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="CSS skill level"
+                aria-valuenow="80"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-primary" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="col-md-6">
+            <div class="skill-box">
+              <div class="d-flex justify-content-between mb-2">
+                <span>
+                  <i class="fa-brands fa-js text-warning me-2"></i>
+                  JavaScript
+                </span>
+                <span>65%</span>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="JavaScript skill level"
+                aria-valuenow="65"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-warning" style="width: 65%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bootstrap -->
+          <div class="col-md-6">
+            <div class="skill-box">
+              <div class="d-flex justify-content-between mb-2">
+                <span>
+                  <i class="fa-brands fa-bootstrap text-primary me-2"></i>
+                  Bootstrap
+                </span>
+                <span>75%</span>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="Bootstrap skill level"
+                aria-valuenow="75"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-primary" style="width: 75%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tailwind CSS -->
+          <div class="col-md-6">
+            <div class="skill-box">
+              <div class="d-flex justify-content-between mb-2">
+                <span>
+                  <i class="fa-solid fa-wind text-info me-2"></i>
+                  Tailwind CSS
+                </span>
+                <span>70%</span>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="Tailwind CSS skill level"
+                aria-valuenow="70"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-info" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Git and GitHub -->
+          <div class="col-md-6">
+            <div class="skill-box">
+              <div class="d-flex justify-content-between mb-2">
+                <span>
+                  <i class="fa-brands fa-github me-2"></i>
+                  Git & GitHub
+                </span>
+                <span>60%</span>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="Git and GitHub skill level"
+                aria-valuenow="60"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-dark" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- My Projects Section -->
+    <section id="projects" class="section-padding bg-light">
+      <div class="container">
+
+        <div class="section-heading text-center mb-5">
+          <h2 class="fw-bold">My Projects</h2>
+          <p class="text-secondary">
+            Some projects I've worked on
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Project 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+
+              <div class="bg-warning">
+                <img class="project-img" src="./Images/aicarparking.png" alt="">
+              </div>
+
+              <div class="card-body">
+                <h5 class="card-title fw-bold">
+                  AI Car Parking System
+                </h5>
+
+                <p class="card-text text-secondary">
+                  An academic project concept using Machine Learning and IoT to identify cars and it's number plate and monitor parking slot availability.
+                </p>
+
+                <div class="mb-3">
+                  <span class="badge text-bg-primary">Python</span>
+                  <span class="badge text-bg-secondary">OpenCV</span>
+                  <span class="badge text-bg-dark">Firebase</span>
+                  <span class="badge text-bg-info">ESP-32</span>
+                </div>
+
+                <a
+                  href="https://github.com/SujithDeveloper/AI-Car-Parking-System"
+                  target="_blank"
+                  class="btn btn-outline-primary"
+                >
+                  <i class="fa-brands fa-github me-2"></i>
+                  View Code
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+
+              <div class="bg-primary">
+                <img class="project-img" src="./Images/cryptomemecoins.jpg" alt="">
+              </div>
+
+              <div class="card-body">
+                <h5 class="card-title fw-bold">
+                  Crypto Memecoin Websites
+                </h5>
+
+                <p class="card-text text-secondary">
+                  As a crypto enthusiast, I create creative and interactive memecoin websites using HTML, CSS, and JavaScript, inspired by crypto culture and internet memes.
+                </p>
+
+                <div class="mb-3">
+                  <span class="badge text-bg-primary">HTML</span>
+                  <span class="badge text-bg-secondary">CSS</span>
+                  <span class="badge text-bg-dark">JavaScript</span>
+                </div>
+
+                <a
+                  href="https://github.com/SujithDeveloper/Crypto-Meme-Website-Projects"
+                  target="_blank"
+                  class="btn btn-outline-primary"
+                >
+                  <i class="fa-brands fa-github me-2"></i>
+                  View Code
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+
+              <div class="bg-success">
+                <img class="project-img" src="./Images/eventypic.avif" alt="">
+              </div>
+
+              <div class="card-body">
+                <h5 class="card-title fw-bold">
+                  Event Planner Website
+                </h5>
+
+                <p class="card-text text-secondary">
+                  Eventy is a modern event planning website designed to make weddings, birthday parties, and corporate events easy to plan and manage.
+                </p>
+
+                <div class="mb-3">
+                  <span class="badge text-bg-primary">HTML</span>
+                  <span class="badge text-bg-secondary">CSS</span>
+                  <span class="badge text-bg-dark">Bootstrap</span>
+                </div>
+
+                <a
+                  href="https://github.com/SujithDeveloper//Event-Planner-Bootstrap"
+                  target="_blank"
+                  class="btn btn-outline-primary"
+                >
+                  <i class="fa-brands fa-github me-2"></i>
+                  View Code
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Contact Me Section -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+
+        <div class="section-heading text-center mb-5">
+          <h2 class="fw-bold">Contact Me</h2>
+          <p class="text-secondary">
+            Have a project or job opportunity? Let's talk!
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+
+          <div class="col-lg-7">
+
+            <div class="contact-box">
+
+              <div class="text-center mb-4">
+                <i class="fa-solid fa-envelope contact-icon"></i>
+                <h4 class="fw-bold mt-3">Get In Touch</h4>
+                <p class="text-secondary">
+                  Feel free to contact me about opportunities
+                  and collaborations.
+                </p>
+              </div>
+
+              <form>
+
+                <div class="mb-3">
+                  <label for="name" class="form-label">
+                    Your Name
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">
+                    Your Email
+                  </label>
+
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="subject" class="form-label">
+                    Subject
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter the subject"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="message" class="form-label">
+                    Your Message
+                  </label>
+
+                  <textarea
+                    class="form-control"
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Write your message..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="fa-solid fa-paper-plane me-2"></i>
+                  Send Message
+                </button>
+
+              </form>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+      <div class="container">
+
+        <h5 class="fw-bold">
+          Sujith<span class="text-primary">.</span>
+        </h5>
+
+        <p class="text-white-50 mb-3">
+          Aspiring Web Developer | Building My Future with Code
+        </p>
+
+        <div class="social-icons footer-icons mb-3">
+
+          <a
+            href="https://github.com/SujithDeveloper"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+        </div>
+
+        <hr class="border-secondary" />
+
+        <p class="mb-0 small text-white-50">
+          &copy; 2026 Sujith's Portfolio. All Rights Reserved.
+        </p>
+
+      </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+  </body>
+</html>
