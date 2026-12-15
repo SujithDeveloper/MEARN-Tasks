@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Quote</title>
+    <!-- Bootstrap CDN Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <!-- Font Awesome Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body class="bg-secondary">
+    <!-- Navbar -->
+    <nav class="navbar bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+            <img src="./Images/logo.png" alt="favQuotes" width="150">
+            </a>
+            <div>
+                <a href="./favQuotesList.html"><i class="fa-solid fa-heart fs-5 text-danger me-5"></i></a>
+                <button id="loginBtn" type="button" onclick="checkLogin()" class="btn btn-success ms-5">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Create Section -->
+    <div class="container my-5">
+        <h1 class="text-center text-info">Create Your Quote</h1>
+        <div class="d-flex justify-content-center align-items-center my-5">
+            <form id="createQuote" style="max-width: 600px; width: 100%;">
+                <div class="mb-4">
+                    <label for="author" class="form-label"><h5 class="text-warning">Author</h5></label>
+                    <input id="author" type="text" class="form-control" readonly>
+                </div>
+                <div class="mb-4">
+                    <label for="quote" class="form-label"><h5 class="text-warning">Quote</h5></label>
+                    <textarea rows="10" id="quote" class="form-control" placeholder="Type your Quote..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Create</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <h4 class="fw-bold">favQuotes</h4>
+            <p class="text-secondary">Discover quotes that inspire you.</p>
+            <!-- Social Media Icons -->
+            <div class="mb-3">
+                <a href="#" class="text-light text-decoration-none mx-2 fs-5">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="text-light text-decoration-none mx-2 fs-5">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="#" class="text-light mx-2 fs-5">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+            </div>
+            <hr class="border-secondary">
+            <!-- Copyright -->
+            <p class="text-secondary mb-0 small">
+                © 2026 favQuotes. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    
+</body>
+<script>
+    const loginBtn = document.getElementById("loginBtn");
+    const author = document.getElementById("author");
+    const quote = document.getElementById("quote");
+
+    let userStatus = JSON.parse(sessionStorage.getItem("userStatus")) || [];
+
+    if(userStatus.status == "Login") {
+        loginBtn.textContent = "Logout";
+    }
+
+    const checkLogin = () => {
+        if(userStatus.status == "Login") {
+            loginBtn.textContent = "Login";
+            userStatus = [];
+            sessionStorage.setItem("userStatus",JSON.stringify(userStatus));
+            alert("Loged out!");
+        }else {
+            window.location.href='./login.html';
+        }
+    }
+
+    author.value = userStatus.username;
+
+    createQuote.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let localQuotes = JSON.parse(sessionStorage.getItem("localQuotes")) || [];
+        const userQuote = {
+            id: Date.now(),
+            author: author.value,
+            quote: quote.value
+        };
+        localQuotes.push(userQuote);
+        sessionStorage.setItem("localQuotes",JSON.stringify(localQuotes))
+        window.location.href='./index.html';
+    });
+</script>
+</html>

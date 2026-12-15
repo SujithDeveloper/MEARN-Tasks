@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes</title>
+    <!-- Bootstrap CDN Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <!-- Font Awesome Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body class="bg-secondary">
+    <!-- Navbar -->
+    <nav class="navbar bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+            <img src="./Images/logo.png" alt="favQuotes" width="150">
+            </a>
+            <div>
+                <button id="loginBtn" type="button" onclick="checkLogin()" class="btn btn-success ms-5">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quote's List Section -->
+    <div class="container my-5 min-vh-100" style="max-width: 800px; width: 90%;">
+        <h2 class="text-center text-info mb-5">My Fav Quotes</h2>
+        <div class="row mb-2">
+            <div class="bg-warning border border-secondary rounded-start col-10 p-3 overflow-hidden" style="height: 100px;">
+                <p>Hi i am sujith</p>
+            </div>
+            <div class="bg-warning border border-secondary rounded-end col-2 d-flex justify-content-center align-items-center" style="height: 100px;">
+                <i class="fa-regular fa-heart fs-3 text-danger"></i>
+                <i class="fa-solid fa-heart fs-3 text-danger" hidden></i>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <h4 class="fw-bold">favQuotes</h4>
+            <p class="text-secondary">Discover quotes that inspire you.</p>
+            <!-- Social Media Icons -->
+            <div class="mb-3">
+                <a href="#" class="text-light text-decoration-none mx-2 fs-5">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="text-light text-decoration-none mx-2 fs-5">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="#" class="text-light mx-2 fs-5">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+            </div>
+            <hr class="border-secondary">
+            <!-- Copyright -->
+            <p class="text-secondary mb-0 small">
+                © 2026 favQuotes. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    
+</body>
+<script>
+    const loginBtn = document.getElementById("loginBtn");
+
+    let userStatus = JSON.parse(sessionStorage.getItem("userStatus")) || [];
+    if(userStatus.status == "Login") {
+        loginBtn.textContent = "Logout";
+    }
+
+    const checkLogin = () => {
+        if(userStatus.status == "Login") {
+            loginBtn.textContent = "Login";
+            userStatus = [];
+            sessionStorage.setItem("userStatus",JSON.stringify(userStatus))
+            alert("Loged out!");
+        }else {
+            window.location.href='./login.html';
+        }
+    }
+
+
+    async function fetchQuotes() {
+        try {
+            const response = await fetch('https://dummyjson.com/quotes');
+            const serverResponse = await response.json();
+            const allQuotes = serverResponse.quotes;
+
+        } catch (error) {
+            console.log(error);
+        }
+        return allQuotes
+    }
+
+    const displayFavQuotes = () => {
+        let localQuotesArray = JSON.parse(sessionStorage.getItem("localQuotes")) || [];
+        let userList = JSON.parse(sessionStorage.getItem("userList")) || [];
+
+        let famousQuotes = fetchQuotes();
+        let localQuotes = localQuotesArray;
+        let favIdArray = userList
+    }
+</script>
+</html>

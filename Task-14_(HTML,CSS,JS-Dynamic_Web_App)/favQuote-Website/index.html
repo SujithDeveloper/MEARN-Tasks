@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>favQuotes</title>
+    <!-- Bootstrap CDN Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <!-- Font Awesome Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+            <img src="./Images/logo.png" alt="favQuotes" width="150">
+            </a>
+            <div>
+                <a href="./favQuotesList.html"><i class="fa-solid fa-heart fs-5 text-danger me-5"></i></a>
+                <button id="loginBtn" type="button" onclick="checkLogin()" class="btn btn-success ms-5">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Card Section -->
+    <div class="container my-5 min-vh-100">
+        <h1 class="text-center text-info">Favourite Quotes</h1>
+        <div class="row my-5" id="result">
+            
+            
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <h4 class="fw-bold">favQuotes</h4>
+            <p class="text-secondary">Discover quotes that inspire you.</p>
+            <!-- Social Media Icons -->
+            <div class="mb-3">
+                <a href="#" class="text-light text-decoration-none mx-2 fs-5">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="text-light text-decoration-none mx-2 fs-5">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="#" class="text-light mx-2 fs-5">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+            </div>
+            <hr class="border-secondary">
+            <!-- Copyright -->
+            <p class="text-secondary mb-0 small">
+                © 2026 favQuotes. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+<!-- Bootstrap JS Link -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+<script>
+    const loginBtn = document.getElementById("loginBtn");
+
+    let userStatus = JSON.parse(sessionStorage.getItem("userStatus")) || [];
+    if(userStatus.status == "Login") {
+        loginBtn.textContent = "Logout";
+    }
+
+    const checkLogin = () => {
+        if(userStatus.status == "Login") {
+            loginBtn.textContent = "Login";
+            userStatus = [];
+            sessionStorage.setItem("userStatus",JSON.stringify(userStatus))
+            alert("Loged out!");
+        }else {
+            window.location.href='./login.html';
+        }
+    }
+
+    async function fetchAuthors() {
+        try {
+            const response = await fetch("https://dummyjson.com/quotes?select=author");
+            const quotesObject = await response.json();
+            // console.log(quotesObject.quotes);
+            const allQuotes = quotesObject.quotes;
+            const authors = [...new Set(allQuotes.map((item) => item.author))]; // Set() – Removes duplicate author names, create an object for set using new keyword. ... (Spread operator) – Converts the Set back into an array.
+            // console.log(authors);
+
+            // Authors List from API call
+            authors.forEach((author) => {
+                result.innerHTML += `<div class="col-lg-4 col-md-6 mb-4">
+                                        <!-- Card -->
+                                        <div onclick="location.href='quotesList.html?author=${author}'" class="card d-flex justify-content-center align-items-center border shadow p-3" style="height:100px; cursor:pointer; overflow: hidden;">
+                                            <h2>${author}</h2>
+                                        </div>
+                                    </div>`;
+            });
+
+
+            let localQuotesArray = JSON.parse(sessionStorage.getItem("localQuotes")) || [];
+            const localAuthors = localQuotesArray
+                .map((item) => item.author)             // map is used to get all author names.
+                .filter((item,index,arr) => {           // arr – The array returned by map(). Here filter is used to remove duplicate author names.
+                    return arr.indexOf(item) === index; // return used because we use the {}
+                });
+            
+            // Authors List from Local Quotes
+            localAuthors.forEach((author) => {
+                result.innerHTML += `<div class="col-lg-4 col-md-6 mb-4">
+                                        <!-- Card -->
+                                        <div onclick="location.href='quotesList.html?localAuthor=${author}'" class="card d-flex justify-content-center align-items-center border shadow p-3" style="height:100px; cursor:pointer; overflow: hidden;">
+                                            <h2>${author}</h2>
+                                        </div>
+                                    </div>`;
+            });
+
+            // Create Your Own Quote
+            result.innerHTML += `<!-- Add Your Quote -->
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <!-- Card -->
+                                    <div onclick="addQuote()" class="card d-flex justify-content-center align-items-center border shadow" style="height:100px; cursor:pointer;">
+                                            <i class="fa-solid fa-plus text-secondary" style="font-size: 40px;"></i>
+                                    </div>
+                                </div>`;
+            
+        } catch (error) {
+            console.log(error);
+            
+        }
+    }
+    fetchAuthors();
+
+    const addQuote = () => {
+        if(userStatus.status == "Login") {
+            window.location.href='./createQuote.html';
+        }else {
+            alert("Please Login to Create Your Own Quote!")
+            window.location.href='./login.html';
+        }
+    }
+</script>
+</html>
