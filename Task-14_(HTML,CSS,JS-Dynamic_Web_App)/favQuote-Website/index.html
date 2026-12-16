@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>favQuotes</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="./style.css">
     <!-- Bootstrap CDN Link -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <!-- Font Awesome Link -->
@@ -16,9 +18,14 @@
             <a class="navbar-brand" href="#">
             <img src="./Images/logo.png" alt="favQuotes" width="150">
             </a>
-            <div>
-                <a href="./favQuotesList.html"><i class="fa-solid fa-heart fs-5 text-danger me-5"></i></a>
-                <button id="loginBtn" type="button" onclick="checkLogin()" class="btn btn-success ms-5">Login</button>
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="me-5">
+                    <a onclick="favButton()"><i class="fa-solid fa-heart fs-5 text-danger custom-btn"></i></a>
+                </div>
+                <div class="mx-5">
+                    <a href="./index.html"><i class="fa-solid fa-house fs-5 text-white custom-btn"></i></a>
+                </div>
+                <button id="loginBtn" type="button" onclick="checkLogin()" class="btn btn-success custom-btn">Login</button>
             </div>
         </div>
     </nav>
@@ -40,13 +47,13 @@
             <!-- Social Media Icons -->
             <div class="mb-3">
                 <a href="#" class="text-light text-decoration-none mx-2 fs-5">
-                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-instagram custom-btn"></i>
                 </a>
                 <a href="#" class="text-light text-decoration-none mx-2 fs-5">
-                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-facebook custom-btn"></i>
                 </a>
                 <a href="#" class="text-light mx-2 fs-5">
-                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-twitter custom-btn"></i>
                 </a>
             </div>
             <hr class="border-secondary">
@@ -91,7 +98,7 @@
 
             // Authors List from API call
             authors.forEach((author) => {
-                result.innerHTML += `<div class="col-lg-4 col-md-6 mb-4">
+                result.innerHTML += `<div class="col-lg-4 col-md-6 mb-4 custom-div">
                                         <!-- Card -->
                                         <div onclick="location.href='quotesList.html?author=${author}'" class="card d-flex justify-content-center align-items-center border shadow p-3" style="height:100px; cursor:pointer; overflow: hidden;">
                                             <h2>${author}</h2>
@@ -109,7 +116,7 @@
             
             // Authors List from Local Quotes
             localAuthors.forEach((author) => {
-                result.innerHTML += `<div class="col-lg-4 col-md-6 mb-4">
+                result.innerHTML += `<div class="col-lg-4 col-md-6 mb-4 custom-div">
                                         <!-- Card -->
                                         <div onclick="location.href='quotesList.html?localAuthor=${author}'" class="card d-flex justify-content-center align-items-center border shadow p-3" style="height:100px; cursor:pointer; overflow: hidden;">
                                             <h2>${author}</h2>
@@ -119,7 +126,7 @@
 
             // Create Your Own Quote
             result.innerHTML += `<!-- Add Your Quote -->
-                                <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="col-lg-4 col-md-6 mb-4 custom-div">
                                     <!-- Card -->
                                     <div onclick="addQuote()" class="card d-flex justify-content-center align-items-center border shadow" style="height:100px; cursor:pointer;">
                                             <i class="fa-solid fa-plus text-secondary" style="font-size: 40px;"></i>
@@ -138,6 +145,15 @@
             window.location.href='./createQuote.html';
         }else {
             alert("Please Login to Create Your Own Quote!")
+            window.location.href='./login.html';
+        }
+    }
+
+    const favButton = () => {
+        if(userStatus.status == "Login") {
+            window.location.href='./favQuotesList.html';
+        }else {
+            alert("Please Login to show Your Fav List!")
             window.location.href='./login.html';
         }
     }
