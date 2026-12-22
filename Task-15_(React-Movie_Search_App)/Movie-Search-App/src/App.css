@@ -1,0 +1,56 @@
+
+/* General Styles */
+
+body {
+    background-color: #141414;
+    color: white;
+}
+
+#logoImg {
+    width: 35px;
+}
+
+h1 {
+  text-shadow: 0 0 5px #f5c518;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 5px #f5c518;
+}
+
+.form-control::placeholder {
+    color: #adb5bd;
+    opacity: 1;
+}
+
+.btn-primary:hover {
+    background-color: #d9aa00;
+}
+
+.card {
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+
+/* Responsive Design */
+@media (max-width: 576px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .card-img-top {
+        height: 300px;
+    }
+
+}
