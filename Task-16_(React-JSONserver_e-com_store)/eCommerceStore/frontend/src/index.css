@@ -1,0 +1,239 @@
+/* Global Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5f7fb;
+  color: #202938;
+  font-family: 'Inter', Arial, sans-serif;
+  /* font-family: "Solway", serif; */
+  font-size: 14px;
+}
+
+/* Main Container */
+.page-wrap {
+  max-width: 1440px;
+  margin: auto;
+  padding: 30px 34px;
+}
+
+/* Navbar */
+.navbar {
+  background: #17243a !important;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.nav-link {
+  color: #dbe4f0 !important;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* Page Heading */
+.page-title {
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.muted {
+  color: #7b8798;
+}
+
+/* Dashboard Cards */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #1d2d4410;
+  padding: 20px;
+  height: 100%;
+}
+
+.stat-label {
+  color: #7b8798;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 27px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #edf3ff;
+  color: #3867d6;
+  font-size: 20px;
+}
+
+/* Common Panel */
+.panel {
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 18px #1d2d4410;
+}
+
+/* Product Table */
+.table thead th {
+  background: #f7f9fc;
+  color: #687589;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 0;
+  padding: 13px;
+}
+
+.table td {
+  padding: 13px;
+  vertical-align: middle;
+}
+
+/* Product Image */
+.product-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #f0f2f5;
+}
+
+/* Product Card */
+.product-card {
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  padding: 16px;
+  height: 100%;
+  box-shadow: 0 4px 18px #1d2d4410;
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #f0f2f5;
+}
+
+/* Product Details Image */
+.detail-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #3867d6;
+  border-color: #3867d6;
+}
+
+.btn-primary:hover {
+  background: #2854bb;
+  border-color: #2854bb;
+}
+
+.action-btn {
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  color: #65738a;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  color: #315fc4;
+}
+
+/* Form Fields */
+.form-control,
+.form-select {
+  padding: 10px 12px;
+  border-color: #dfe5ed;
+  border-radius: 9px;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+/* Badges */
+.badge-soft {
+  background: #edf3ff;
+  color: #315fc4;
+}
+
+/* Dashboard Chart */
+.chart-bar {
+  height: 12px;
+  background: #e9eef8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-bar span {
+  display: block;
+  height: 100%;
+  background: #4775df;
+  border-radius: 20px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 45px 15px;
+  color: #7b8798;
+}
+
+/* Pagination */
+.pagination .page-link {
+  color: #3867d6;
+}
+
+.pagination .active .page-link {
+  background: #3867d6;
+  border-color: #3867d6;
+  color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+
+  .page-wrap {
+    padding: 20px 14px;
+  }
+
+  .page-title {
+    font-size: 23px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .stat-value {
+    font-size: 23px;
+  }
+
+}
